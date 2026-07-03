@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      # Unit tests only: pure logic, no servers, models, or permissions needed.
+      # The E2E pipeline test (make test-pipeline) requires ~3 GB of models and
+      # Metal, so it stays a local-only check.
+      - name: Run unit tests
+        run: make test

@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Build products
+/build/
+.build/
+
+# Upstream clones + their builds (recreated by `make vendor`)
+/vendor/
