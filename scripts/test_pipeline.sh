@@ -87,8 +87,12 @@ check(final[:1].isupper() and final.rstrip()[-1] in ".!?",
       "final text is capitalized and punctuated")
 
 # --- clean.wav: dictated question-free simple text ---
-check("hello world" in clean["raw"].lower(), "clean sample transcribed")
-check("hello world" in clean["final"].lower(), "clean sample content preserved after cleanup")
+# Compare on words only: Whisper's punctuation ("Hello, world.") isn't ours to
+# control, so normalize it away before the content check.
+def words(s):
+    return " ".join(re.sub(r"[^a-z0-9 ]", " ", s.lower()).split())
+check("hello world" in words(clean["raw"]), "clean sample transcribed")
+check("hello world" in words(clean["final"]), "clean sample content preserved after cleanup")
 
 if failures:
     print(f"\n{len(failures)} assertion(s) FAILED")
